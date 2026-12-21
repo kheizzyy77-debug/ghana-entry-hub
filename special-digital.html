@@ -603,3 +603,492 @@ padding: 20px 15px;
 padding: 30px 20px;
 }
 }
+  </style>
+</head>
+<body class="gateway-body">
+
+  <div id="gatekeeperModule" class="gatekeeper-screen">
+    <div class="badge-state" style="margin-bottom: 15px;">Restricted Console</div>
+    <h2 class="gateway-title">Portal Access</h2>
+    <p class="gateway-subtitle">This digital workspace prototype is restricted to verified stakeholders and institutional partners of Ghana Entry Hub.</p>
+    <div class="input-stack">
+      <input type="password" id="accessKeyField" class="control-input" placeholder="Enter Security Access Key">
+      <button onclick="verifyAccessKey()" class="btn-action-hub" style="text-transform: uppercase; letter-spacing: 0.5px;">Verify Credential</button>
+    </div>
+    <div id="gatekeeperError" class="alert-flag">Unrecognized Access Key. Access Denied.</div>
+  </div>
+
+  <div id="trackerModule" class="tracker-container">
+    <div class="geh-top-bar">
+      <div class="geh-cohort-group">
+        <span class="geh-cohort-label">Active Enterprise Fleet Cohort (Private Sector &amp; NGOs)</span>
+        <div class="geh-cohort-controls">
+          <select id="cohortSelector" class="geh-cohort-select" onchange="handleCohortSelection(this.value)">
+            <option value="newmont">1. Newmont Mining Corp — Ahafo North Expat Fleet (12 Executives)</option>
+            <option value="goldfields">2. Gold Fields Ghana — Tarkwa Operations Transfer (18 Engineers)</option>
+            <option value="anglogold">3. AngloGold Ashanti — Obuasi Redevelopment Cohort (15 Specialists)</option>
+            <option value="tullow">4. Tullow Oil Ghana — Jubilee Field Offshore Rotation (22 Personnel)</option>
+            <option value="eni">5. Eni Ghana — OCTP Sankofa Gas Project Crew (14 Contractors)</option>
+            <option value="cartus">6. Cartus Global RMC — West Africa White-Label Pipeline (28 Personnel)</option>
+            <option value="sirva">7. Sirva BGRS — Multinational Executive Transfers (34 Assignees)</option>
+            <option value="santafe">8. Santa Fe Relocation — Accra Corporate Hub (19 Clients)</option>
+            <option value="graebel">9. Graebel Companies — Regional Headquarters Soft-Landing (11 Executives)</option>
+            <option value="mtn">10. MTN Group — Regional 5G Infrastructure Transfer Cohort (9 Engineers)</option>
+            <option value="google">11. Google Africa — Accra AI Research Lab Visiting Fellows (16 Researchers)</option>
+            <option value="fintech">12. Pan-African Fintech Syndicate — Accra Engineering Summit Fleet (24 Founders)</option>
+            <option value="telecel">13. Telecel Group — Executive Leadership Integration Team (7 Directors)</option>
+            <option value="diaspora">14. Beyond The Return — Sankofa Real Estate Investor Delegation (45 Guests)</option>
+            <option value="afrofuture">15. AfroFuture &amp; Year of Return — VIP Cultural Trade Mission (60 Delegates)</option>
+            <option value="heritage">16. Diaspora Heritage Network — Right of Abode &amp; Investment Cohort (32 Applicants)</option>
+            <option value="afcfta_private">17. AfCFTA Private Sector Council — Pan-African CEOs Trade Mission (38 Executives)</option>
+            <option value="worldbank_ifc">18. International Finance Corporation (IFC) — Private Investment Mission (14 Advisors)</option>
+            <option value="undp">19. UNDP West Africa — Regional Sustainability Program Staff (21 Personnel)</option>
+            <option value="usaid">20. USAID / Feed the Future — Agribusiness Technical Team (10 Specialists)</option>
+          </select>
+          <button type="button" class="btn-open-manifest" onclick="openSelectedCohortPage()">View Manifest &rarr;</button>
+        </div>
+      </div>
+
+      <div class="geh-security-pill">
+        <span style="font-size: 16px;">&#128737;&#65039;</span>
+        <div class="geh-security-text">
+          <span class="geh-sec-title">Act 843 Data Cleanroom Active</span>
+          <span class="geh-sec-sub">Zero-Knowledge Tokenization &bull; 60s TTL Auto-Wipe</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-cohorts-bar">
+      <span class="featured-label">Open Fleet Roster:</span>
+      <button type="button" class="cohort-quick-btn" onclick="openCohortPage('newmont')">Newmont Ahafo (12 Executives)</button>
+      <button type="button" class="cohort-quick-btn" onclick="openCohortPage('goldfields')">Gold Fields Tarkwa (18 Engineers)</button>
+      <button type="button" class="cohort-quick-btn" onclick="openCohortPage('tullow')">Tullow Oil Ghana (22 Personnel)</button>
+    </div>
+
+    <div class="badge-state" style="margin-bottom: 15px;">Real-Time GovTech Sync</div>
+    <h2 class="gateway-title" style="text-align: left;">Sankofa Passport Hub</h2>
+    <p class="gateway-subtitle" style="text-align: left; margin-bottom: 25px;">Live integration visualization tracking expatriate eVisas, GIPC work permits, electronic health clearances, and soft-landing execution.</p>
+
+    <div class="search-row">
+      <input type="text" id="passportSearchField" class="control-input" placeholder="Enter Demo Passport Number (e.g., GH786)">
+      <button onclick="executeDatabaseQuery()" class="btn-action-hub">Query Status</button>
+    </div>
+
+    <div id="trackerError" class="tracker-alert">No records found for that file identifier. Use code 'GH786' for demonstration purposes.</div>
+    <div id="statusTimeline" class="flow-timeline">
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          1. Corporate Dossier &amp; Fleet Manifest Ingestion
+          <span class="status-tag">Verified</span>
+        </div>
+        <div class="node-details">Corporate sponsorship credentials and encrypted Ephemeral Transfer Token (ETT) generated for Dossier GH786.</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          2. National eVisa Portal Sync (Read-Only Middleware)
+          <span class="status-tag">Approved</span>
+        </div>
+        <div class="node-details">Automated status log verified across 48-port entry ledger. Zero Requests for Information (RFI) pending.</div>
+      </div>
+
+      <div class="flow-node processing">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          3. Post-Arrival Work Permit, GIPC Quota &amp; Non-Citizen Card
+          <span class="status-tag">Manual GIS Filing Active</span>
+        </div>
+        <div class="node-details">Executive entered via Business eVisa. Ghana Entry Hub ground team managing mandatory GIS medicals, Non-Citizen Ghana Card registration, and GIPC/GIS work &amp; residence permit dossier.</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          4. Mandatory Electronic Health &amp; Yellow Fever Pre-Check
+          <span class="status-tag">Cleared for Boarding</span>
+        </div>
+        <div class="node-details">Pre-arrival electronic health declaration and Yellow Fever certificate validated for Kotoka International Airport (KIA) entry.</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          5. E-Visa &amp; Entry Permit Token Generation
+          <span class="status-tag">Token Issued</span>
+        </div>
+        <div class="node-details">Border ledger update automated to reflect digital clearance at Kotoka International Airport (KIA).</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          6. Ghana Revenue Authority (GRA) &mdash; Sovereign Tax Sync
+          <span class="status-tag">TIN Generated</span>
+        </div>
+        <div class="node-details">Expatriate demographic payload synchronized with GRA digital portal. Corporate Taxpayer Identification Number (TIN) active prior to arrival.</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          7. Lands Commission &mdash; Title-Vetted Corporate Housing
+          <span class="status-tag">Deed Verified</span>
+        </div>
+        <div class="node-details">Assigned executive residence in Cantonments / Airport Residential cleared against Lands Commission digital registry. Zero title disputes confirmed.</div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          8. Ghana Tourism Authority (GTA) &mdash; Domestic Tour &amp; Sankofa Sync
+          <span class="status-tag">100% Local Value Retention</span>
+        </div>
+        <div class="node-details">Traveler-driven domestic itinerary hub eliminating foreign ad-platform leakages. Visa-approved arrivals are routed directly to subscribed GTA-licensed Ghanaian tour operators.</div>
+        <div class="gta-dossier-box">
+          <div class="gta-box-header">
+            <span>&#128203; Traveler Domestic Itinerary Dossier</span>
+            <span style="color: #006B3F;">&#9679; GTA Licensed Operator Verified</span>
+          </div>
+          <div class="gta-box-row">
+            <strong>Current Dossier Status:</strong> "Year of Return Executive Heritage &amp; Kakum Canopy Tour" &mdash; <em>Receipt Attached by Traveler (Dossier GH786)</em>
+          </div>
+          <div class="gta-box-row">
+            <strong>Matched Local Operator:</strong> Sunseekers Tours Ghana Ltd. (GTA Reg: #GTA-ACC-0419 &bull; <em>Premier Partner Tier</em>)
+          </div>
+          <div class="gta-btn-row">
+            <button class="btn-gta-primary" onclick="alert('Opens Traveler Tour Request Form: Routes your visa-approved dates directly to subscribed GTA-licensed Ghanaian tour operators.')">
+              + Request a GTA-Licensed Tour Package
+            </button>
+            <button class="btn-gta-secondary" onclick="alert('Opens Receipt Upload Modal: Select your Ghanaian tour operator and attach your Instagram/Facebook booking receipt to validate your dossier.')">
+              &#128206; Attach Existing Social Media Tour Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-node passed">
+        <div class="node-indicator"></div>
+        <div class="node-heading">
+          9. Ghana Tourism Authority (GTA) &mdash; Domestic Tour &amp; Sankofa Sync
+          <span class="status-tag">100% Local Retention</span>
+        </div>
+        <div class="node-details">Direct-to-local-operator gateway eliminating foreign ad-platform leakages. All incoming corporate and diaspora itineraries are verified against licensed Ghanaian tour agencies.</div>
+        <div class="gta-dossier-box">
+          <div class="gta-box-header">
+            <span>&#128203; Domestic Itinerary Dossier</span>
+            <span style="color: #006B3F;">&#9679; GTA Licensed Operator Verified</span>
+          </div>
+          <div class="gta-box-row">
+            <strong>Attached Package:</strong> "Year of Return Executive Heritage &amp; Kakum Canopy Immersion" (Booked via External Social Ad &mdash; <em>Linked to Dossier GH786</em>)
+          </div>
+          <div class="gta-box-row">
+            <strong>Local Fulfillment Agency:</strong> Sunseekers Tours Ghana Ltd. (GTA Reg: #GTA-ACC-0419)
+          </div>
+          <div class="gta-btn-row">
+            <button class="btn-gta-primary" onclick="alert('Opens Direct GTA-Licensed Local Tour Marketplace (Zero Foreign Ad Fees)')">
+              + Book New Package via Ghana Entry Hub
+            </button>
+            <button class="btn-gta-secondary" onclick="alert('Opens Upload Modal to Attach External Facebook/Instagram Tour Receipt for GTA Verification')">
+              &#128206; Attach External Agency Package
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="retainer-footer-bar">
+        <div class="retainer-info">
+          <h4>Soft-Landing Management Retainer: Active ($1,800/mo Tier)</h4>
+          <p>Full ground relocation, housing title protection, GRA tax sync, and CIP logistics enabled.</p>
+        </div>
+        <button class="btn-export-dossier" onclick="alert('Exporting White-Label PDF Dossier Summary for Corporate HR...')">
+          Export Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cohortManifestPage" class="cohort-page-container">
+    <div class="manifest-topbar">
+      <button type="button" class="btn-back-dashboard" onclick="returnToDashboard()">&larr; Back to Sankofa Passport Hub</button>
+      <div class="geh-security-pill">
+        <span style="font-size: 15px;">&#128737;&#65039;</span>
+        <div class="geh-security-text">
+          <span class="geh-sec-title">Cohort Manifest View</span>
+          <span class="geh-sec-sub">Act 843 Masked Passport Tokens</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge-state" style="margin-bottom: 12px;">Enterprise Fleet Manifest</div>
+    <h2 id="manifestPageTitle" class="gateway-title" style="text-align: left;">Cohort Roster</h2>
+    <p id="manifestPageSubtitle" class="gateway-subtitle" style="text-align: left; margin-bottom: 20px;"></p>
+
+    <div id="manifestSummaryGrid" class="manifest-summary-grid"></div>
+
+    <div class="manifest-filter-row">
+      <input type="text" id="manifestSearchInput" class="control-input" style="padding: 10px 14px; font-size: 0.9rem;" placeholder="Filter by executive name, role, or token ID..." oninput="renderManifestRows()">
+      <select id="manifestStatusFilter" class="geh-cohort-select" style="max-width: 220px;" onchange="renderManifestRows()">
+        <option value="ALL">All Visa Statuses</option>
+        <option value="VISA APPROVED">Visa Approved</option>
+        <option value="E-VISA ISSUED">E-Visa Issued</option>
+        <option value="RFI">RFI (Action Required)</option>
+        <option value="UNDER REVIEW">Under Review</option>
+        <option value="BIOMETRICS PENDING">Biometrics Pending</option>
+        <option value="DECLINED">Declined</option>
+      </select>
+    </div>
+
+    <div class="manifest-table-wrap">
+      <table class="manifest-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Executive / Personnel</th>
+            <th>Token ID</th>
+            <th>Visa Class</th>
+            <th>Visa Status</th>
+            <th>Processing Note</th>
+          </tr>
+        </thead>
+        <tbody id="manifestTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const COHORT_ROSTERS = {
+      newmont: {
+        title: "Newmont Mining Corp — Ahafo North Expat Fleet",
+        subtitle: "12 Executives • Individual e-Visa & GIPC quota status ledger (KIA Port of Entry).",
+        members: [
+          { name: "James Forg", role: "VP, West Africa Operations", token: "NMT-001", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for KIA boarding; GIPC quota linked." },
+          { name: "Glatischko", role: "Director of Mine Engineering", token: "NMT-002", visaType: "Work & Residence", status: "DECLINED", note: "Mismatch on police clearance apostille; re-filing queued." },
+          { name: "Vanel", role: "Head of Environmental Compliance", token: "NMT-003", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Entry clearance active; Yellow Fever verified." },
+          { name: "Henrik Lindholm", role: "Chief Metallurgist", token: "NMT-004", visaType: "Work & Residence", status: "RFI", note: "GIS requested updated host sponsorship letter." },
+          { name: "Amara Okafor", role: "Regional Finance Controller", token: "NMT-005", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Digital token issued; CIP arrival escort booked." },
+          { name: "Carlos Mendoza", role: "Director of Capital Projects", token: "NMT-006", visaType: "Work & Residence", status: "UNDER REVIEW", note: "Security vetting stage at GIS headquarters." },
+          { name: "Claire Beaumont", role: "ESG & Community Relations Lead", token: "NMT-007", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved for 60-day multiple entry." },
+          { name: "David Kowalski", role: "Fleet Automation Director", token: "NMT-008", visaType: "Work & Residence", status: "BIOMETRICS PENDING", note: "Non-Citizen Ghana Card appointment scheduled." },
+          { name: "Priya Nair", role: "Supply Chain & Customs Director", token: "NMT-009", visaType: "Business e-Visa", status: "VISA APPROVED", note: "GRA TIN pre-generated prior to arrival." },
+          { name: "Tomasz Zielinski", role: "Geotechnical Risk Lead", token: "NMT-010", visaType: "Business e-Visa", status: "RFI", note: "Clearer scan of passport bio-data page requested." },
+          { name: "Rachel Donovan", role: "Corporate Legal Counsel", token: "NMT-011", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token ready for KIA e-gate verification." },
+          { name: "Kenji Takahashi", role: "Power & Grid Reliability Director", token: "NMT-012", visaType: "Work & Residence", status: "UNDER REVIEW", note: "GIPC quota endorsement awaiting final sign-off." }
+        ]
+      },
+      goldfields: {
+        title: "Gold Fields Ghana — Tarkwa Operations Transfer",
+        subtitle: "18 Engineers • Rotational technical cohort status ledger (Tarkwa & Damang sites).",
+        members: [
+          { name: "Pieter Van Der Merwe", role: "Principal Mining Engineer", token: "GFG-101", visaType: "Work & Residence", status: "VISA APPROVED", note: "Cleared for Tarkwa site mobilization." },
+          { name: "Nadia Benali", role: "Process Plant Superintendent", token: "GFG-102", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Digital visa issued; health check verified." },
+          { name: "Callum MacLeod", role: "Drill & Blast Lead Engineer", token: "GFG-103", visaType: "Work & Residence", status: "RFI", note: "Engineering certification translation requested." },
+          { name: "Soren Bakke", role: "Tailings Dam Specialist", token: "GFG-104", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved for 30-day technical audit." },
+          { name: "Mei-Ling Zhou", role: "Hydrogeology Engineer", token: "GFG-105", visaType: "Business e-Visa", status: "UNDER REVIEW", note: "Secondary review at MFA consular desk." },
+          { name: "Rafael Silva", role: "Heavy Equipment Reliability Lead", token: "GFG-106", visaType: "Work & Residence", status: "DECLINED", note: "Prior overstay flag detected; waiver appeal initiated." },
+          { name: "Fiona Gallagher", role: "Mine Ventilation Engineer", token: "GFG-107", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared; domestic transfer to Takoradi booked." },
+          { name: "Lukas Novak", role: "SCADA & Telemetry Engineer", token: "GFG-108", visaType: "Business e-Visa", status: "BIOMETRICS PENDING", note: "Scheduled for airport-adjacent biometrics desk." },
+          { name: "Amina Diallo", role: "Metallurgical Lab Engineer", token: "GFG-109", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "ECOWAS/regional fast-track verified." },
+          { name: "Garrett Holloway", role: "Open-Pit Planning Engineer", token: "GFG-110", visaType: "Work & Residence", status: "VISA APPROVED", note: "Quota slot #GF-2026-14 confirmed." },
+          { name: "Ingrid Solberg", role: "Solar Hybrid Microgrid Engineer", token: "GFG-111", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for boarding." },
+          { name: "Mateo Alvarez", role: "Grade Control Geologist", token: "GFG-112", visaType: "Business e-Visa", status: "RFI", note: "Confirmed Tarkwa accommodation letter requested." },
+          { name: "Haruto Sato", role: "Crushing Circuit Engineer", token: "GFG-113", visaType: "Work & Residence", status: "UNDER REVIEW", note: "GIS permit file in active queue." },
+          { name: "Beatrice Conti", role: "Safety Systems Engineer", token: "GFG-114", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved; Yellow Fever certificate validated." },
+          { name: "Owen Pritchard", role: "Fleet Dispatch Systems Engineer", token: "GFG-115", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "e-Visa barcode transmitted to corporate HR." },
+          { name: "Zainab Al-Mansoor", role: "Water Treatment Engineer", token: "GFG-116", visaType: "Work & Residence", status: "BIOMETRICS PENDING", note: "Awaiting post-arrival NIA enrollment." },
+          { name: "Viktor Petrov", role: "Structural Maintenance Engineer", token: "GFG-117", visaType: "Work & Residence", status: "DECLINED", note: "Incomplete employment contract annex; resubmitting." },
+          { name: "Hannah Osei-Bonsu", role: "Survey & LiDAR Mapping Lead", token: "GFG-118", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved for immediate deployment." }
+        ]
+      },
+      tullow: {
+        title: "Tullow Oil Ghana — Jubilee Field Offshore Rotation",
+        subtitle: "22 Personnel • Offshore crew & Takoradi heliport mobilization ledger.",
+        members: [
+          { name: "Alistair Reid", role: "Offshore Installation Manager", token: "TLW-201", visaType: "Work & Residence", status: "VISA APPROVED", note: "Cleared for FPSO rotation cycle A." },
+          { name: "Camille Laurent", role: "Subsea Controls Specialist", token: "TLW-202", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Takoradi heliport manifest confirmed." },
+          { name: "Chidi Nwosu", role: "Reservoir Engineering Lead", token: "TLW-203", visaType: "Work & Residence", status: "VISA APPROVED", note: "Petroleum Commission endorsement verified." },
+          { name: "Ewan Fraser", role: "Drilling Supervisor", token: "TLW-204", visaType: "Work & Residence", status: "RFI", note: "Updated BOSIET offshore survival certificate requested." },
+          { name: "Sofia Morales", role: "Production Chemistry Lead", token: "TLW-205", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for boarding." },
+          { name: "Anders Holm", role: "FPSO Marine Superintendent", token: "TLW-206", visaType: "Work & Residence", status: "UNDER REVIEW", note: "GIS & Petroleum Commission joint verification." },
+          { name: "Nkechi Eze", role: "Well Integrity Engineer", token: "TLW-207", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Digital token active." },
+          { name: "Graham Whitaker", role: "Turbomachinery Technician", token: "TLW-208", visaType: "Business e-Visa", status: "DECLINED", note: "Passport validity under 6 months; renewal underway." },
+          { name: "Yusuf Ibrahim", role: "HSE Offshore Advisor", token: "TLW-209", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Electronic health pre-check cleared." },
+          { name: "Klara Novakova", role: "Petrophysicist", token: "TLW-210", visaType: "Business e-Visa", status: "BIOMETRICS PENDING", note: "Scheduled at Accra corporate biometrics desk." },
+          { name: "Ronan Byrne", role: "ROV Operations Supervisor", token: "TLW-211", visaType: "Work & Residence", status: "VISA APPROVED", note: "Multiple-entry rotation permit active." },
+          { name: "Tessa Van Dijk", role: "Flow Assurance Engineer", token: "TLW-212", visaType: "Business e-Visa", status: "RFI", note: "Flight itinerary confirmation requested by GIS." },
+          { name: "Marcelo Costa", role: "Dynamic Positioning Officer", token: "TLW-213", visaType: "Work & Residence", status: "VISA APPROVED", note: "Cleared for vessel sign-on." },
+          { name: "Farah Haddad", role: "Process Safety Lead", token: "TLW-214", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token issued; KIA fast-track confirmed." },
+          { name: "Benoit Marchand", role: "Subsea Umbilical Engineer", token: "TLW-215", visaType: "Business e-Visa", status: "UNDER REVIEW", note: "Routine background clearance in progress." },
+          { name: "Leila Mansouri", role: "Completion Fluids Specialist", token: "TLW-216", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for 28-day rotation." },
+          { name: "Duncan Campbell", role: "Crane & Lifting Authority", token: "TLW-217", visaType: "Work & Residence", status: "BIOMETRICS PENDING", note: "Non-Citizen card renewal queued." },
+{ name: "Ananya Rao", role: "Asset Integrity Analyst", token: "TLW-218", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved; GRA TIN synchronized." },
+{ name: "Mikkel Jensen", role: "Electrical High-Voltage Lead", token: "TLW-219", visaType: "Work & Residence", status: "DECLINED", note: "Duplicate active visa application detected; consolidating." },
+{ name: "Gabriela Ortiz", role: "Marine Logistics Coordinator", token: "TLW-220", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Cleared for KIA & Takoradi transit." },
+{ name: "Tariq Al-Sayed", role: "Directional Driller", token: "TLW-221", visaType: "Work & Residence", status: "VISA APPROVED", note: "Quota approval active." },
+{ name: "Siobhan Kelly", role: "Offshore Medic Lead", token: "TLW-222", visaType: "Business e-Visa", status: "UNDER REVIEW", note: "Medical license verification with MDC Ghana." }
+]
+}
+};
+let activeCohortKey = "newmont";
+function verifyAccessKey() {
+const inputPhrase = document.getElementById('accessKeyField').value.trim();
+const gatekeeperBlock = document.getElementById('gatekeeperModule');
+const trackerBlock = document.getElementById('trackerModule');
+const gatekeeperError = document.getElementById('gatekeeperError');
+const secureKey1 = "QUNDUkEyMDI2";
+const secureKey2 = "SU5WRVN0";
+if (btoa(inputPhrase) === secureKey1 || btoa(inputPhrase) === secureKey2) {
+gatekeeperBlock.style.display = 'none';
+trackerBlock.style.display = 'block';
+} else {
+gatekeeperError.style.display = 'block';
+}
+}
+document.getElementById('accessKeyField').addEventListener('keypress', function (e) {
+if (e.key === 'Enter') {
+verifyAccessKey();
+}
+});
+document.getElementById('passportSearchField').addEventListener('keypress', function (e) {
+if (e.key === 'Enter') {
+executeDatabaseQuery();
+}
+});
+function executeDatabaseQuery() {
+const queryTerm = document.getElementById('passportSearchField').value.trim().toUpperCase();
+const timelineBlock = document.getElementById('statusTimeline');
+const trackerErrorField = document.getElementById('trackerError');
+if (queryTerm === 'GH786' || queryTerm === 'DIASPORA') {
+trackerErrorField.style.display = 'none';
+timelineBlock.style.display = 'block';
+} else {
+timelineBlock.style.display = 'none';
+trackerErrorField.style.display = 'block';
+}
+}
+function handleCohortSelection(cohortKey) {
+if (COHORT_ROSTERS[cohortKey]) {
+openCohortPage(cohortKey);
+} else {
+const selectEl = document.getElementById('cohortSelector');
+alert('Switched Fleet Telemetry View: ' + selectEl.options[selectEl.selectedIndex].text);
+}
+}
+function openSelectedCohortPage() {
+const cohortKey = document.getElementById('cohortSelector').value;
+openCohortPage(cohortKey);
+}
+function openCohortPage(cohortKey) {
+const cohort = COHORT_ROSTERS[cohortKey];
+if (!cohort) {
+alert('Detailed executive roster is currently enabled for Newmont Ahafo (12), Gold Fields Tarkwa (18), and Tullow Oil Ghana (22).');
+return;
+}
+activeCohortKey = cohortKey;
+document.getElementById('cohortSelector').value = cohortKey;
+document.getElementById('manifestPageTitle').textContent = cohort.title;
+document.getElementById('manifestPageSubtitle').textContent = cohort.subtitle;
+document.getElementById('manifestSearchInput').value = '';
+document.getElementById('manifestStatusFilter').value = 'ALL';
+renderManifestSummary(cohort.members);
+renderManifestRows();
+document.getElementById('trackerModule').style.display = 'none';
+document.getElementById('cohortManifestPage').style.display = 'block';
+window.location.hash = 'cohort-' + cohortKey;
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function returnToDashboard() {
+document.getElementById('cohortManifestPage').style.display = 'none';
+document.getElementById('trackerModule').style.display = 'block';
+if (history.replaceState) {
+history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function getStatusBadgeClass(status) {
+if (status === 'VISA APPROVED') return 'approved';
+if (status === 'E-VISA ISSUED') return 'issued';
+if (status === 'DECLINED') return 'declined';
+if (status === 'RFI') return 'rfi';
+if (status === 'BIOMETRICS PENDING') return 'biometrics';
+return 'review';
+}
+function renderManifestSummary(members) {
+const approvedCount = members.filter(m => m.status === 'VISA APPROVED' || m.status === 'E-VISA ISSUED').length;
+const rfiCount = members.filter(m => m.status === 'RFI').length;
+const pendingCount = members.filter(m => m.status === 'UNDER REVIEW' || m.status === 'BIOMETRICS PENDING').length;
+const declinedCount = members.filter(m => m.status === 'DECLINED').length;
+const grid = document.getElementById('manifestSummaryGrid');
+grid.innerHTML = '';
+const stats = [
+{ val: members.length, lbl: 'Total Personnel', color: '#0B2545' },
+{ val: approvedCount, lbl: 'Approved / Issued', color: '#006B3F' },
+{ val: rfiCount, lbl: 'RFI Action', color: '#B45309' },
+{ val: pendingCount, lbl: 'Review / Biometrics', color: '#1D4ED8' },
+{ val: declinedCount, lbl: 'Declined', color: '#B91C1C' }
+];
+stats.forEach(s => {
+const card = document.createElement('div');
+card.className = 'summary-stat-card';
+const valEl = document.createElement('div');
+valEl.className = 'summary-stat-val';
+valEl.style.color = s.color;
+valEl.textContent = s.val;
+const lblEl = document.createElement('div');
+lblEl.className = 'summary-stat-lbl';
+lblEl.textContent = s.lbl;
+card.appendChild(valEl);
+card.appendChild(lblEl);
+grid.appendChild(card);
+});
+}
+function renderManifestRows() {
+const cohort = COHORT_ROSTERS[activeCohortKey];
+const searchText = document.getElementById('manifestSearchInput').value.trim().toLowerCase();
+const statusFilter = document.getElementById('manifestStatusFilter').value;
+const filtered = cohort.members.filter(person => {
+const matchesStatus = statusFilter === 'ALL' || person.status === statusFilter;
+const matchesText =
+!searchText ||
+person.name.toLowerCase().includes(searchText) ||
+person.role.toLowerCase().includes(searchText) ||
+person.token.toLowerCase().includes(searchText);
+return matchesStatus && matchesText;
+});
+const tbody = document.getElementById('manifestTableBody');
+tbody.innerHTML = '';
+if (filtered.length === 0) {
+const emptyRow = tbody.insertRow();
+const emptyCell = emptyRow.insertCell();
+emptyCell.colSpan = 6;
+emptyCell.style.textAlign = 'center';
+emptyCell.style.color = '#64748B';
+emptyCell.style.padding = '24px';
+emptyCell.textContent = 'No personnel match the selected filter.';
+return;
+}
+filtered.forEach((person, index) => {
+const row = tbody.insertRow();
+row.insertCell().textContent = index + 1;
+const nameCell = row.insertCell();
+const nameDiv = document.createElement('div');
+nameDiv.className = 'exec-name';
+nameDiv.textContent = person.name;
+const roleDiv = document.createElement('div');
+roleDiv.className = 'exec-role';
+roleDiv.textContent = person.role;
+nameCell.appendChild(nameDiv);
+nameCell.appendChild(roleDiv);
+const tokenCell = row.insertCell();
+const strongEl = document.createElement('strong');
+strongEl.textContent = person.token;
+tokenCell.appendChild(strongEl);
+row.insertCell().textContent = person.visaType;
+const statusCell = row.insertCell();
+const badge = document.createElement('span');
+badge.className = 'visa-badge ' + getStatusBadgeClass(person.status);
+badge.textContent = person.status;
+statusCell.appendChild(badge);
+row.insertCell().textContent = person.note;
+});
+}
