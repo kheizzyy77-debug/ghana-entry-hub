@@ -809,7 +809,18 @@ padding: 30px 20px;
 }
 </style>
 </head>
-<body class="gateway-body"></body>
+  <body class="gateway-body">
+  <div id="gatekeeperModule" class="gatekeeper-screen">
+    <div class="badge-state" style="margin-bottom: 15px;">Restricted Console</div>
+    <h2 class="gateway-title">Portal Access</h2>
+    <p class="gateway-subtitle">This digital workspace prototype is restricted to verified stakeholders and institutional partners of Ghana Entry Hub.</p>
+    <div class="input-stack">
+      <input type="password" id="accessKeyField" class="control-input" placeholder="Enter Security Access Key">
+      <button type="button" onclick="verifyAccessKey()" class="btn-action-hub" style="text-transform: uppercase; letter-spacing: 0.5px;">Verify Credential</button>
+    </div>
+    <div id="gatekeeperError" class="alert-flag">Unrecognized Access Key. Access Denied.</div>
+  </div>
+
   <!-- MAIN DASHBOARD: SANKOFA PASSPORT HUB -->
   <div id="trackerModule" class="tracker-container">
     <div class="geh-top-bar">
