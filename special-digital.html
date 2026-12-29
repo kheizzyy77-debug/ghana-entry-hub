@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Visa & Enterprise Mobility Dashboard | Ghana Entry Hub</title>
+  <title>E-Visa &amp; Enterprise Mobility Dashboard | Ghana Entry Hub</title>
   <!-- Link your existing global stylesheet here -->
   <link rel="stylesheet" href="style.css">
   <style>
@@ -13,9 +13,10 @@
       background-color: var(--light, #F8FAFC);
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: calc(100vh - 100px);
       padding: 40px 20px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     /* Access Gatekeeper Card (Preserved Exact Design) */
@@ -23,6 +24,7 @@
       background: var(--white, #FFFFFF);
       max-width: 450px;
       width: 100%;
+      margin-top: 6vh;
       padding: 45px 35px;
       border-radius: 4px;
       box-shadow: 0 10px 30px rgba(11, 37, 69, 0.06);
@@ -34,7 +36,7 @@
     .tracker-container {
       display: none; /* Injected lock state */
       background: var(--white, #FFFFFF);
-      max-width: 780px;
+      max-width: 960px;
       width: 100%;
       padding: 40px 40px;
       border-radius: 4px;
@@ -46,12 +48,37 @@
     .cohort-page-container {
       display: none;
       background: var(--white, #FFFFFF);
-      max-width: 880px;
+      max-width: 1040px;
       width: 100%;
       padding: 40px 40px;
       border-radius: 4px;
       box-shadow: 0 10px 30px rgba(11, 37, 69, 0.06);
       border-top: 4px solid var(--primary, #0B2545);
+    }
+
+    /* Dedicated Three-Agency Institutional Orchestrator View (SPA View) */
+    .agency-page-container {
+      display: none;
+      background: var(--white, #FFFFFF);
+      max-width: 1120px;
+      width: 100%;
+      padding: 40px 40px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(11, 37, 69, 0.06);
+      border-top: 4px solid #FCD116; /* Sovereign Gold */
+    }
+
+    .badge-state {
+      display: inline-block;
+      background: #F1F5F9;
+      color: var(--primary, #0B2545);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      border: 1px solid #CBD5E1;
     }
 
     .gateway-title {
@@ -140,6 +167,23 @@
       background: #061529;
     }
 
+    .btn-open-agencies {
+      background: #006B3F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .btn-open-agencies:hover {
+      background: #005230;
+    }
+
     /* Quick-Click Featured Fleet Pills */
     .featured-cohorts-bar {
       display: flex;
@@ -176,6 +220,18 @@
       border-color: var(--primary, #0B2545);
     }
 
+    .cohort-quick-btn.agency-highlight {
+      background: #FEFCE8;
+      border-color: #FDE047;
+      color: #854D0E;
+    }
+
+    .cohort-quick-btn.agency-highlight:hover {
+      background: #FCD116;
+      color: #0B2545;
+      border-color: #EAB308;
+    }
+
     .geh-security-pill {
       display: flex;
       align-items: center;
@@ -203,7 +259,7 @@
       color: #065F46;
     }
 
-    /* Manifest Page Styles */
+    /* Manifest & Agency Page Styles */
     .manifest-topbar {
       display: flex;
       justify-content: space-between;
@@ -230,7 +286,7 @@
 
     .manifest-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
@@ -322,41 +378,14 @@
       white-space: nowrap;
     }
 
-    .visa-badge.approved {
-      background: #ECFDF5;
-      color: #006B3F;
-      border: 1px solid #A7F3D0;
-    }
-
-    .visa-badge.declined {
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-    }
-
-    .visa-badge.rfi {
-      background: #FFFBEB;
-      color: #B45309;
-      border: 1px solid #FDE68A;
-    }
-
-    .visa-badge.review {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-    }
-
-    .visa-badge.biometrics {
-      background: #F5F3FF;
-      color: #6D28D9;
-      border: 1px solid #DDD6FE;
-    }
-
-    .visa-badge.issued {
-      background: #F0FDFA;
-      color: #0F766E;
-      border: 1px solid #99F6E4;
-    }
+    .visa-badge.approved { background: #ECFDF5; color: #006B3F; border: 1px solid #A7F3D0; }
+    .visa-badge.declined { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .visa-badge.rfi { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .visa-badge.review { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .visa-badge.biometrics { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .visa-badge.issued { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+    .visa-badge.acc-landed { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
+    .visa-badge.daoop-active { background: #ECFDF5; color: #065F46; border: 1px solid #34D399; }
 
     /* Interactive Input Wrappers */
     .input-stack {
@@ -376,77 +405,69 @@
       flex: 1;
       padding: 14px 16px;
       border: 1px solid #E2E8F0;
-      border-radius: 4px;
-      font-size: 1rem;
-      color: var(--text-dark, #0F172A);
-      background-color: #F8FAFC;
-      transition: all 0.2s ease;
-    }
-
-    .control-input:focus {
-      outline: none;
-      border-color: var(--primary, #0B2545);
-      background-color: var(--white, #FFFFFF);
-      box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.05);
-    }
-
-    .btn-action-hub {
-      background-color: var(--primary, #0B2545);
-      color: var(--white, #FFFFFF);
-      border: none;
-      padding: 14px 28px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-action-hub:hover {
-      background-color: var(--dark, #061529);
-    }
-
-    /* Error Flags */
-    .alert-flag {
-      color: #CE1126;
-      text-align: center;
-      display: none;
-      margin-top: 15px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .tracker-alert {
-      color: #CE1126;
-      text-align: center;
-      display: none;
-      margin-bottom: 25px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    /* Progress System Timeline Architecture */
-    .flow-timeline {
-      display: none;
-      margin-top: 25px;
-      position: relative;
-      padding-left: 35px;
-    }
-
-    .flow-timeline::before {
-      content: '';
-      position: absolute;
-      left: 9px;
-      top: 6px;
-      bottom: 6px;
-      width: 3px;
-      background: #E2E8F0;
-    }
-
-    .flow-node {
-      position: relative;
-      margin-bottom: 26px;
-    }
+    border-radius: 4px;
+font-size: 1rem;
+color: var(--text-dark, #0F172A);
+background-color: #F8FAFC;
+transition: all 0.2s ease;
+}
+.control-input:focus {
+outline: none;
+border-color: var(--primary, #0B2545);
+background-color: var(--white, #FFFFFF);
+box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.05);
+}
+.btn-action-hub {
+background-color: var(--primary, #0B2545);
+color: var(--white, #FFFFFF);
+border: none;
+padding: 14px 28px;
+border-radius: 4px;
+font-weight: 700;
+font-size: 0.95rem;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.btn-action-hub:hover {
+background-color: var(--dark, #061529);
+}
+/* Error Flags */
+.alert-flag {
+color: #CE1126;
+text-align: center;
+display: none;
+margin-top: 15px;
+font-size: 0.9rem;
+font-weight: 600;
+}
+.tracker-alert {
+color: #CE1126;
+text-align: center;
+display: none;
+margin-bottom: 25px;
+font-size: 0.9rem;
+font-weight: 600;
+}
+/* Progress System Timeline Architecture */
+.flow-timeline {
+display: none;
+margin-top: 25px;
+position: relative;
+padding-left: 35px;
+}
+.flow-timeline::before {
+content: '';
+position: absolute;
+left: 9px;
+top: 6px;
+bottom: 6px;
+width: 3px;
+background: #E2E8F0;
+}
+.flow-node {
+position: relative;
+margin-bottom: 26px;
+}
 .flow-node:last-child {
 margin-bottom: 0;
 }
@@ -553,6 +574,182 @@ font-weight: 600;
 border-radius: 4px;
 cursor: pointer;
 }
+/* Three-Agency Middleware Specific Styles */
+.agency-pipeline-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 12px;
+margin-bottom: 22px;
+}
+.agency-stage-card {
+background: #F8FAFC;
+border: 1px solid #CBD5E1;
+border-radius: 4px;
+padding: 14px 16px;
+transition: all 0.25s ease;
+}
+.agency-stage-card.pulse-highlight {
+border-color: #006B3F;
+background: #ECFDF5;
+box-shadow: 0 4px 14px rgba(0, 107, 63, 0.12);
+}
+.agency-stage-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 6px;
+}
+.agency-pill {
+font-size: 0.68rem;
+font-weight: 800;
+text-transform: uppercase;
+padding: 3px 7px;
+border-radius: 3px;
+letter-spacing: 0.4px;
+}
+.pill-mfa { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.pill-acc { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
+.pill-gta { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+.pill-daoop { background: #ECFDF5; color: #006B3F; border: 1px solid #A7F3D0; }
+.agency-stage-card h4 {
+font-size: 0.95rem;
+font-weight: 800;
+color: var(--primary, #0B2545);
+margin-bottom: 4px;
+}
+.agency-stage-card p {
+font-size: 0.78rem;
+color: var(--text-muted, #64748B);
+margin-bottom: 10px;
+line-height: 1.4;
+}
+.agency-metric-strip {
+background: #FFFFFF;
+border: 1px solid #E2E8F0;
+border-radius: 3px;
+padding: 6px 10px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.76rem;
+font-weight: 700;
+color: var(--primary, #0B2545);
+}
+.lens-tabs-bar {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+background: #F8FAFC;
+border: 1px solid #E2E8F0;
+padding: 10px 14px;
+border-radius: 4px;
+margin-bottom: 14px;
+}
+.lens-btn-group {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+.lens-tab-btn {
+background: #FFFFFF;
+border: 1px solid #CBD5E1;
+color: var(--primary, #0B2545);
+padding: 6px 12px;
+border-radius: 4px;
+font-size: 0.78rem;
+font-weight: 700;
+cursor: pointer;
+}
+.lens-tab-btn.active {
+background: #0B2545;
+color: #FFFFFF;
+border-color: #0B2545;
+}
+.lens-scope-notice {
+background: #EFF6FF;
+border: 1px solid #BFDBFE;
+color: #1E40AF;
+padding: 9px 14px;
+border-radius: 4px;
+font-size: 0.8rem;
+font-weight: 600;
+margin-bottom: 16px;
+}
+.agency-split-grid {
+display: grid;
+grid-template-columns: 1.65fr 1fr;
+gap: 16px;
+}
+.webhook-panel {
+border: 1px solid #E2E8F0;
+border-radius: 4px;
+background: #F8FAFC;
+display: flex;
+flex-direction: column;
+}
+.webhook-panel-head {
+padding: 11px 14px;
+background: #0B2545;
+color: #FFFFFF;
+font-size: 0.78rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-radius: 3px 3px 0 0;
+}
+.webhook-stream {
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+max-height: 430px;
+overflow-y: auto;
+}
+.webhook-entry {
+background: #FFFFFF;
+border: 1px solid #E2E8F0;
+border-left: 3px solid #006B3F;
+border-radius: 3px;
+padding: 8px 10px;
+font-size: 0.78rem;
+color: #1E293B;
+}
+.webhook-entry.acc { border-left-color: #EAB308; }
+.webhook-entry.gta { border-left-color: #7C3AED; }
+.webhook-entry.mfa { border-left-color: #2563EB; }
+.webhook-entry-top {
+display: flex;
+justify-content: space-between;
+font-size: 0.7rem;
+font-weight: 700;
+color: #64748B;
+margin-bottom: 3px;
+}
+.btn-sim-step {
+background: #0B2545;
+color: #FCD116;
+border: none;
+padding: 6px 10px;
+border-radius: 3px;
+font-size: 0.74rem;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+}
+.btn-sim-step:hover {
+background: #006B3F;
+color: #FFFFFF;
+}
+.btn-sim-step:disabled {
+background: #E2E8F0;
+color: #94A3B8;
+cursor: not-allowed;
+}
 /* Retainer Footer Banner */
 .retainer-footer-bar {
 margin-top: 30px;
@@ -590,34 +787,30 @@ cursor: pointer;
 50% { transform: scale(1.25); opacity: 0.8; }
 100% { transform: scale(1); opacity: 1; }
 }
+@media (max-width: 860px) {
+.agency-split-grid {
+grid-template-columns: 1fr;
+}
+}
 @media (max-width: 480px) {
 .search-row {
 flex-direction: column;
 gap: 10px;
 }
+
 body.gateway-body {
 padding: 20px 15px;
 }
 .tracker-container,
-.cohort-page-container {
+.cohort-page-container,
+.agency-page-container {
 padding: 30px 20px;
 }
 }
-  </style>
+</style>
 </head>
-<body class="gateway-body">
 
-  <div id="gatekeeperModule" class="gatekeeper-screen">
-    <div class="badge-state" style="margin-bottom: 15px;">Restricted Console</div>
-    <h2 class="gateway-title">Portal Access</h2>
-    <p class="gateway-subtitle">This digital workspace prototype is restricted to verified stakeholders and institutional partners of Ghana Entry Hub.</p>
-    <div class="input-stack">
-      <input type="password" id="accessKeyField" class="control-input" placeholder="Enter Security Access Key">
-      <button onclick="verifyAccessKey()" class="btn-action-hub" style="text-transform: uppercase; letter-spacing: 0.5px;">Verify Credential</button>
-    </div>
-    <div id="gatekeeperError" class="alert-flag">Unrecognized Access Key. Access Denied.</div>
-  </div>
-
+  <!-- MAIN DASHBOARD: SANKOFA PASSPORT HUB -->
   <div id="trackerModule" class="tracker-container">
     <div class="geh-top-bar">
       <div class="geh-cohort-group">
@@ -646,9 +839,9 @@ padding: 30px 20px;
             <option value="usaid">20. USAID / Feed the Future — Agribusiness Technical Team (10 Specialists)</option>
           </select>
           <button type="button" class="btn-open-manifest" onclick="openSelectedCohortPage()">View Manifest &rarr;</button>
+          <button type="button" class="btn-open-agencies" onclick="openAgencyOrchestratorPage()">MFA &bull; GTA &bull; DAOOP Hub &rarr;</button>
         </div>
       </div>
-
       <div class="geh-security-pill">
         <span style="font-size: 16px;">&#128737;&#65039;</span>
         <div class="geh-security-text">
@@ -663,6 +856,7 @@ padding: 30px 20px;
       <button type="button" class="cohort-quick-btn" onclick="openCohortPage('newmont')">Newmont Ahafo (12 Executives)</button>
       <button type="button" class="cohort-quick-btn" onclick="openCohortPage('goldfields')">Gold Fields Tarkwa (18 Engineers)</button>
       <button type="button" class="cohort-quick-btn" onclick="openCohortPage('tullow')">Tullow Oil Ghana (22 Personnel)</button>
+      <button type="button" class="cohort-quick-btn agency-highlight" onclick="openAgencyOrchestratorPage()">&#9889; 3-Agency ACC Arrival Simulator</button>
     </div>
 
     <div class="badge-state" style="margin-bottom: 15px;">Real-Time GovTech Sync</div>
@@ -675,6 +869,7 @@ padding: 30px 20px;
     </div>
 
     <div id="trackerError" class="tracker-alert">No records found for that file identifier. Use code 'GH786' for demonstration purposes.</div>
+
     <div id="statusTimeline" class="flow-timeline">
       <div class="flow-node passed">
         <div class="node-indicator"></div>
@@ -698,7 +893,7 @@ padding: 30px 20px;
         <div class="node-indicator"></div>
         <div class="node-heading">
           3. Post-Arrival Work Permit, GIPC Quota &amp; Non-Citizen Card
-          <span class="status-tag">Manual GIS Filing Active</span>
+          <span class="status-tag amber">Manual GIS Filing Active</span>
         </div>
         <div class="node-details">Executive entered via Business eVisa. Ghana Entry Hub ground team managing mandatory GIS medicals, Non-Citizen Ghana Card registration, and GIPC/GIS work &amp; residence permit dossier.</div>
       </div>
@@ -709,7 +904,7 @@ padding: 30px 20px;
           4. Mandatory Electronic Health &amp; Yellow Fever Pre-Check
           <span class="status-tag">Cleared for Boarding</span>
         </div>
-        <div class="node-details">Pre-arrival electronic health declaration and Yellow Fever certificate validated for Kotoka International Airport (KIA) entry.</div>
+        <div class="node-details">Pre-arrival electronic health declaration and Yellow Fever certificate validated for Accra International Airport (ACC) entry.</div>
       </div>
 
       <div class="flow-node passed">
@@ -718,7 +913,7 @@ padding: 30px 20px;
           5. E-Visa &amp; Entry Permit Token Generation
           <span class="status-tag">Token Issued</span>
         </div>
-        <div class="node-details">Border ledger update automated to reflect digital clearance at Kotoka International Airport (KIA).</div>
+        <div class="node-details">Border ledger update automated to reflect digital clearance at Accra International Airport (ACC).</div>
       </div>
 
       <div class="flow-node passed">
@@ -768,55 +963,41 @@ padding: 30px 20px;
         </div>
       </div>
 
+<!-- STEP 9: OFFICE OF THE PRESIDENT (DAOOP) HANDOFF -->
       <div class="flow-node passed">
         <div class="node-indicator"></div>
         <div class="node-heading">
-          9. Ghana Tourism Authority (GTA) &mdash; Domestic Tour &amp; Sankofa Sync
-          <span class="status-tag">100% Local Retention</span>
+          9. Office of the President (DAOOP) &mdash; Soft-Landing &amp; Right of Abode Pipeline
+          <span class="status-tag">DAOOP Telemetry Linked</span>
         </div>
-        <div class="node-details">Direct-to-local-operator gateway eliminating foreign ad-platform leakages. All incoming corporate and diaspora itineraries are verified against licensed Ghanaian tour agencies.</div>
-        <div class="gta-dossier-box">
-          <div class="gta-box-header">
-            <span>&#128203; Domestic Itinerary Dossier</span>
-            <span style="color: #006B3F;">&#9679; GTA Licensed Operator Verified</span>
-          </div>
-          <div class="gta-box-row">
-            <strong>Attached Package:</strong> "Year of Return Executive Heritage &amp; Kakum Canopy Immersion" (Booked via External Social Ad &mdash; <em>Linked to Dossier GH786</em>)
-          </div>
-          <div class="gta-box-row">
-            <strong>Local Fulfillment Agency:</strong> Sunseekers Tours Ghana Ltd. (GTA Reg: #GTA-ACC-0419)
-          </div>
-          <div class="gta-btn-row">
-            <button class="btn-gta-primary" onclick="alert('Opens Direct GTA-Licensed Local Tour Marketplace (Zero Foreign Ad Fees)')">
-              + Book New Package via Ghana Entry Hub
-            </button>
-            <button class="btn-gta-secondary" onclick="alert('Opens Upload Modal to Attach External Facebook/Instagram Tour Receipt for GTA Verification')">
-              &#128206; Attach External Agency Package
-            </button>
-          </div>
-        </div>
+        <div class="node-details">Upon Accra International Airport (ACC) QR scan, consented arrival and investment intent data routes to Diaspora Affairs (Office of the President) to accelerate Right of Abode, Knowledge Network placement, and GIPC onboarding.</div>
       </div>
 
+      <!-- RETAINER FOOTER BANNER -->
       <div class="retainer-footer-bar">
         <div class="retainer-info">
           <h4>Soft-Landing Management Retainer: Active ($1,800/mo Tier)</h4>
           <p>Full ground relocation, housing title protection, GRA tax sync, and CIP logistics enabled.</p>
         </div>
-        <button class="btn-export-dossier" onclick="alert('Exporting White-Label PDF Dossier Summary for Corporate HR...')">
+        <button type="button" class="btn-export-dossier" onclick="alert('Exporting White-Label PDF Dossier Summary for Corporate HR...')">
           Export Dossier
         </button>
       </div>
     </div>
   </div>
 
+  <!-- VIEW 2: DEDICATED COHORT MANIFEST SPA PAGE -->
   <div id="cohortManifestPage" class="cohort-page-container">
     <div class="manifest-topbar">
       <button type="button" class="btn-back-dashboard" onclick="returnToDashboard()">&larr; Back to Sankofa Passport Hub</button>
-      <div class="geh-security-pill">
-        <span style="font-size: 15px;">&#128737;&#65039;</span>
-        <div class="geh-security-text">
-          <span class="geh-sec-title">Cohort Manifest View</span>
-          <span class="geh-sec-sub">Act 843 Masked Passport Tokens</span>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn-open-agencies" onclick="openAgencyOrchestratorPage()">Open 3-Agency Orchestrator &rarr;</button>
+        <div class="geh-security-pill">
+          <span style="font-size: 15px;">&#128737;&#65039;</span>
+          <div class="geh-security-text">
+            <span class="geh-sec-title">Cohort Manifest View</span>
+            <span class="geh-sec-sub">Act 843 Masked Passport Tokens</span>
+          </div>
         </div>
       </div>
     </div>
@@ -829,10 +1010,12 @@ padding: 30px 20px;
 
     <div class="manifest-filter-row">
       <input type="text" id="manifestSearchInput" class="control-input" style="padding: 10px 14px; font-size: 0.9rem;" placeholder="Filter by executive name, role, or token ID..." oninput="renderManifestRows()">
-      <select id="manifestStatusFilter" class="geh-cohort-select" style="max-width: 220px;" onchange="renderManifestRows()">
-        <option value="ALL">All Visa Statuses</option>
+      <select id="manifestStatusFilter" class="geh-cohort-select" style="max-width: 240px;" onchange="renderManifestRows()">
+        <option value="ALL">All Visa &amp; Arrival Statuses</option>
         <option value="VISA APPROVED">Visa Approved</option>
         <option value="E-VISA ISSUED">E-Visa Issued</option>
+        <option value="LANDED AT ACC (GTA ACTIVE)">Landed at ACC (GTA Active)</option>
+        <option value="DAOOP SOFT-LANDING">DAOOP Soft-Landing</option>
         <option value="RFI">RFI (Action Required)</option>
         <option value="UNDER REVIEW">Under Review</option>
         <option value="BIOMETRICS PENDING">Biometrics Pending</option>
@@ -856,23 +1039,133 @@ padding: 30px 20px;
       </table>
     </div>
   </div>
-  <script>
+
+  <!-- VIEW 3: THREE-AGENCY INSTITUTIONAL ORCHESTRATOR (MFA • GTA • DAOOP) -->
+  <div id="agencyOrchestratorPage" class="agency-page-container">
+    <div class="manifest-topbar">
+      <button type="button" class="btn-back-dashboard" onclick="returnToDashboard()">&larr; Back to Sankofa Passport Hub</button>
+      <div class="geh-security-pill">
+        <span style="font-size: 15px;">&#128274;</span>
+        <div class="geh-security-text">
+          <span class="geh-sec-title">Inter-Agency Middleware Active</span>
+          <span class="geh-sec-sub">Act 843 Role-Scoped &amp; Consent-Gated Feeds</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge-state" style="margin-bottom: 12px;">National Diaspora &amp; Mobility Execution Layer</div>
+    <h2 class="gateway-title" style="text-align: left;">Three-Agency Orchestrator (MFA &bull; GTA &bull; DAOOP)</h2>
+    <p class="gateway-subtitle" style="text-align: left; margin-bottom: 22px;">
+      Official border portals stop tracking the moment a visa QR code is scanned at <strong>Accra International Airport (ACC)</strong>. Simulate an ACC arrival scan below to trigger live role-scoped workflows across MFA, GTA, and the Office of the President (DAOOP).
+    </p>
+
+    <!-- 4-Stage Institutional Pipeline Cards -->
+    <div class="agency-pipeline-grid">
+      <div class="agency-stage-card" id="stage-mfa">
+        <div class="agency-stage-top">
+          <span class="agency-pill pill-mfa">1. Pre-Departure</span>
+          <span>&#9992;&#65039;</span>
+        </div>
+        <h4>MFA Diaspora Bureau</h4>
+        <p>Forecasts embassy surge demand &amp; pre-validates corporate manifests to eliminate RFI backlogs.</p>
+        <div class="agency-metric-strip">
+          <span>Pre-Departure Queue</span>
+          <span id="count-mfa">0 Queued</span>
+        </div>
+      </div>
+
+      <div class="agency-stage-card" id="stage-acc">
+        <div class="agency-stage-top">
+          <span class="agency-pill pill-acc">2. Border Trigger</span>
+          <span>&#128241;</span>
+        </div>
+        <h4>Accra Int. Airport (ACC)</h4>
+        <p>QR code scan at ACC e-Gates fires a consented webhook to launch post-arrival logistics.</p>
+        <div class="agency-metric-strip">
+          <span>Landed at ACC</span>
+          <span id="count-acc">0 Landed</span>
+        </div>
+      </div>
+
+      <div class="agency-stage-card" id="stage-gta">
+        <div class="agency-stage-top">
+          <span class="agency-pill pill-gta">3. Days 1&ndash;30</span>
+          <span>&#127757;</span>
+        </div>
+        <h4>Ghana Tourism Authority</h4>
+        <p>Triggers <em>Beyond the Return</em> scouting, licensed DMCs, and heritage investor forums.</p>
+        <div class="agency-metric-strip">
+          <span>GTA Active Concierge</span>
+          <span id="count-gta">0 Active</span>
+        </div>
+      </div>
+
+      <div class="agency-stage-card" id="stage-daoop">
+        <div class="agency-stage-top">
+          <span class="agency-pill pill-daoop">4. Day 30+ Settlement</span>
+          <span>&#127963;&#65039;</span>
+        </div>
+        <h4>Office of the President (DAOOP)</h4>
+        <p>Tracks human capital inflows, matches skills to national goals, and accelerates Right of Abode.</p>
+        <div class="agency-metric-strip">
+          <span>DAOOP Onboarding</span>
+          <span id="count-daoop">0 Settling</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role-Scoped Agency Lens Switcher -->
+    <div class="lens-tabs-bar">
+      <div class="lens-btn-group">
+        <button type="button" class="lens-tab-btn active" onclick="setAgencyLens('ALL', this)">Unified View (All Agencies)</button>
+        <button type="button" class="lens-tab-btn" onclick="setAgencyLens('MFA', this)">MFA Bureau Lens</button>
+        <button type="button" class="lens-tab-btn" onclick="setAgencyLens('GTA', this)">GTA Lens</button>
+        <button type="button" class="lens-tab-btn" onclick="setAgencyLens('DAOOP', this)">DAOOP (Presidency) Lens</button>
+      </div>
+      <button type="button" class="btn-back-dashboard" onclick="resetAgencySimulation()">&#8635; Reset ACC Simulation</button>
+    </div>
+
+    <div class="lens-scope-notice" id="lensScopeNotice">
+      Unified Middleware View: Displaying end-to-end orchestration across MFA (Pre-Departure), Accra International Airport (ACC), GTA (Scouting), and DAOOP (Settlement).
+    </div>
+
+    <!-- Split Workspace: Interactive Table + Live Webhook Stream -->
+    <div class="agency-split-grid">
+      <div class="manifest-table-wrap">
+        <table class="manifest-table">
+          <thead>
+            <tr id="agencyTableHead"></tr>
+          </thead>
+          <tbody id="agencyTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="webhook-panel">
+        <div class="webhook-panel-head">
+          <span>Live Inter-Agency Webhook Stream</span>
+          <span style="color: #4ade80;">&#9679; ACC Sync</span>
+        </div>
+        <div class="webhook-stream" id="webhookStream"></div>
+      </div>
+    </div>
+  </div>
+        <script>
     const COHORT_ROSTERS = {
       newmont: {
         title: "Newmont Mining Corp — Ahafo North Expat Fleet",
-        subtitle: "12 Executives • Individual e-Visa & GIPC quota status ledger (KIA Port of Entry).",
+        subtitle: "12 Executives • Individual e-Visa & GIPC quota status ledger (Accra International Airport - ACC).",
         members: [
-          { name: "James Forg", role: "VP, West Africa Operations", token: "NMT-001", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for KIA boarding; GIPC quota linked." },
+          { name: "James Forg", role: "VP, West Africa Operations", token: "NMT-001", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for ACC boarding; GIPC quota linked." },
           { name: "Glatischko", role: "Director of Mine Engineering", token: "NMT-002", visaType: "Work & Residence", status: "DECLINED", note: "Mismatch on police clearance apostille; re-filing queued." },
           { name: "Vanel", role: "Head of Environmental Compliance", token: "NMT-003", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Entry clearance active; Yellow Fever verified." },
           { name: "Henrik Lindholm", role: "Chief Metallurgist", token: "NMT-004", visaType: "Work & Residence", status: "RFI", note: "GIS requested updated host sponsorship letter." },
-          { name: "Amara Okafor", role: "Regional Finance Controller", token: "NMT-005", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Digital token issued; CIP arrival escort booked." },
+          { name: "Amara Okafor", role: "Regional Finance Controller", token: "NMT-005", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Digital token issued; ACC CIP escort booked." },
           { name: "Carlos Mendoza", role: "Director of Capital Projects", token: "NMT-006", visaType: "Work & Residence", status: "UNDER REVIEW", note: "Security vetting stage at GIS headquarters." },
           { name: "Claire Beaumont", role: "ESG & Community Relations Lead", token: "NMT-007", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved for 60-day multiple entry." },
           { name: "David Kowalski", role: "Fleet Automation Director", token: "NMT-008", visaType: "Work & Residence", status: "BIOMETRICS PENDING", note: "Non-Citizen Ghana Card appointment scheduled." },
           { name: "Priya Nair", role: "Supply Chain & Customs Director", token: "NMT-009", visaType: "Business e-Visa", status: "VISA APPROVED", note: "GRA TIN pre-generated prior to arrival." },
           { name: "Tomasz Zielinski", role: "Geotechnical Risk Lead", token: "NMT-010", visaType: "Business e-Visa", status: "RFI", note: "Clearer scan of passport bio-data page requested." },
-          { name: "Rachel Donovan", role: "Corporate Legal Counsel", token: "NMT-011", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token ready for KIA e-gate verification." },
+          { name: "Rachel Donovan", role: "Corporate Legal Counsel", token: "NMT-011", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token ready for ACC e-gate verification." },
           { name: "Kenji Takahashi", role: "Power & Grid Reliability Director", token: "NMT-012", visaType: "Work & Residence", status: "UNDER REVIEW", note: "GIPC quota endorsement awaiting final sign-off." }
         ]
       },
@@ -917,19 +1210,69 @@ padding: 30px 20px;
           { name: "Ronan Byrne", role: "ROV Operations Supervisor", token: "TLW-211", visaType: "Work & Residence", status: "VISA APPROVED", note: "Multiple-entry rotation permit active." },
           { name: "Tessa Van Dijk", role: "Flow Assurance Engineer", token: "TLW-212", visaType: "Business e-Visa", status: "RFI", note: "Flight itinerary confirmation requested by GIS." },
           { name: "Marcelo Costa", role: "Dynamic Positioning Officer", token: "TLW-213", visaType: "Work & Residence", status: "VISA APPROVED", note: "Cleared for vessel sign-on." },
-          { name: "Farah Haddad", role: "Process Safety Lead", token: "TLW-214", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token issued; KIA fast-track confirmed." },
+          { name: "Farah Haddad", role: "Process Safety Lead", token: "TLW-214", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Token issued; ACC fast-track confirmed." },
           { name: "Benoit Marchand", role: "Subsea Umbilical Engineer", token: "TLW-215", visaType: "Business e-Visa", status: "UNDER REVIEW", note: "Routine background clearance in progress." },
           { name: "Leila Mansouri", role: "Completion Fluids Specialist", token: "TLW-216", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Cleared for 28-day rotation." },
           { name: "Duncan Campbell", role: "Crane & Lifting Authority", token: "TLW-217", visaType: "Work & Residence", status: "BIOMETRICS PENDING", note: "Non-Citizen card renewal queued." },
-{ name: "Ananya Rao", role: "Asset Integrity Analyst", token: "TLW-218", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved; GRA TIN synchronized." },
+          { name: "Ananya Rao", role: "Asset Integrity Analyst", token: "TLW-218", visaType: "Business e-Visa", status: "VISA APPROVED", note: "Approved; GRA TIN synchronized." },
 { name: "Mikkel Jensen", role: "Electrical High-Voltage Lead", token: "TLW-219", visaType: "Work & Residence", status: "DECLINED", note: "Duplicate active visa application detected; consolidating." },
-{ name: "Gabriela Ortiz", role: "Marine Logistics Coordinator", token: "TLW-220", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Cleared for KIA & Takoradi transit." },
+{ name: "Gabriela Ortiz", role: "Marine Logistics Coordinator", token: "TLW-220", visaType: "Business e-Visa", status: "E-VISA ISSUED", note: "Cleared for ACC & Takoradi transit." },
 { name: "Tariq Al-Sayed", role: "Directional Driller", token: "TLW-221", visaType: "Work & Residence", status: "VISA APPROVED", note: "Quota approval active." },
 { name: "Siobhan Kelly", role: "Offshore Medic Lead", token: "TLW-222", visaType: "Business e-Visa", status: "UNDER REVIEW", note: "Medical license verification with MDC Ghana." }
 ]
 }
 };
+const INITIAL_AGENCY_PIPELINE = [
+{
+token: "NMT-001",
+cohortKey: "newmont",
+name: "James Forg (Newmont Ahafo)",
+organization: "Newmont Mining Corp",
+mfaMission: "Washington D.C. Mission (Pre-Vetted)",
+gtaTrigger: "Executive Welcome + Licensed Cantonments Scouting",
+daoopTrack: "GIPC Quota + GRA TIN + Non-Citizen Card",
+lifecycle: "PRE_DEPARTURE"
+},
+{
+token: "NMT-003",
+cohortKey: "newmont",
+name: "Vanel (Newmont Ahafo)",
+organization: "Newmont Mining Corp",
+mfaMission: "Paris Embassy (Pre-Vetted)",
+gtaTrigger: "Beyond the Return Cultural Briefing + DMC Escort",
+daoopTrack: "Environmental Compliance Knowledge Network",
+lifecycle: "PRE_DEPARTURE"
+},
+{
+token: "SANKOFA-01",
+cohortKey: null,
+name: "Dr. Marcus Vance & Diaspora Cohort (14)",
+organization: "Sankofa Biotech & Heritage Investors",
+mfaMission: "Atlanta / Washington D.C. Consular Manifest",
+gtaTrigger: "Invest in Ghana Summit + Kakum Heritage Tour",
+daoopTrack: "Right of Abode Fast-Track + GIPC Biotech Registration",
+lifecycle: "ACC_LANDED"
+},
+{
+token: "TLW-201",
+cohortKey: "tullow",
+name: "Alistair Reid (Tullow Oil)",
+organization: "Tullow Oil Ghana",
+mfaMission: "London High Commission",
+gtaTrigger: "ACC VIP Transit -> Takoradi Heliport",
+daoopTrack: "Petroleum Commission & Residence Permit Active",
+lifecycle: "DAOOP_SETTLEMENT"
+}
+];
+let agencyPipeline = JSON.parse(JSON.stringify(INITIAL_AGENCY_PIPELINE));
+let activeAgencyLens = "ALL";
 let activeCohortKey = "newmont";
+const LENS_SCOPES = {
+ALL: "Unified Middleware View: Displaying end-to-end orchestration across MFA (Pre-Departure), Accra International Airport (ACC), GTA (Scouting), and DAOOP (Settlement).",
+MFA: "MFA Diaspora Bureau Lens (Role-Scoped): Displays pre-departure mission volumes, RFI compliance status, and diplomatic duty-of-care manifests (domestic housing & tax PII masked).",
+GTA: "Ghana Tourism Authority (GTA) Lens (Role-Scoped): Displays consented arrival windows, group sizes, and Beyond the Return itinerary triggers routed to GTA-licensed operators.",
+DAOOP: "Office of the President (DAOOP) Lens (Role-Scoped): Displays landed human capital inflows, investment sectors, and Right of Abode / Knowledge Network onboarding milestones."
+};
 function verifyAccessKey() {
 const inputPhrase = document.getElementById('accessKeyField').value.trim();
 const gatekeeperBlock = document.getElementById('gatekeeperModule');
@@ -945,14 +1288,10 @@ gatekeeperError.style.display = 'block';
 }
 }
 document.getElementById('accessKeyField').addEventListener('keypress', function (e) {
-if (e.key === 'Enter') {
-verifyAccessKey();
-}
+if (e.key === 'Enter') verifyAccessKey();
 });
 document.getElementById('passportSearchField').addEventListener('keypress', function (e) {
-if (e.key === 'Enter') {
-executeDatabaseQuery();
-}
+if (e.key === 'Enter') executeDatabaseQuery();
 });
 function executeDatabaseQuery() {
 const queryTerm = document.getElementById('passportSearchField').value.trim().toUpperCase();
@@ -965,6 +1304,11 @@ timelineBlock.style.display = 'block';
 timelineBlock.style.display = 'none';
 trackerErrorField.style.display = 'block';
 }
+}
+function hideAllViews() {
+document.getElementById('trackerModule').style.display = 'none';
+document.getElementById('cohortManifestPage').style.display = 'none';
+document.getElementById('agencyOrchestratorPage').style.display = 'none';
 }
 function handleCohortSelection(cohortKey) {
 if (COHORT_ROSTERS[cohortKey]) {
@@ -992,13 +1336,13 @@ document.getElementById('manifestSearchInput').value = '';
 document.getElementById('manifestStatusFilter').value = 'ALL';
 renderManifestSummary(cohort.members);
 renderManifestRows();
-document.getElementById('trackerModule').style.display = 'none';
+hideAllViews();
 document.getElementById('cohortManifestPage').style.display = 'block';
 window.location.hash = 'cohort-' + cohortKey;
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function returnToDashboard() {
-document.getElementById('cohortManifestPage').style.display = 'none';
+hideAllViews();
 document.getElementById('trackerModule').style.display = 'block';
 if (history.replaceState) {
 history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -1011,10 +1355,17 @@ if (status === 'E-VISA ISSUED') return 'issued';
 if (status === 'DECLINED') return 'declined';
 if (status === 'RFI') return 'rfi';
 if (status === 'BIOMETRICS PENDING') return 'biometrics';
+if (status === 'LANDED AT ACC (GTA ACTIVE)') return 'acc-landed';
+if (status === 'DAOOP SOFT-LANDING') return 'daoop-active';
 return 'review';
 }
 function renderManifestSummary(members) {
-const approvedCount = members.filter(m => m.status === 'VISA APPROVED' || m.status === 'E-VISA ISSUED').length;
+const approvedCount = members.filter(m =>
+m.status === 'VISA APPROVED' ||
+m.status === 'E-VISA ISSUED' ||
+m.status === 'LANDED AT ACC (GTA ACTIVE)' ||
+m.status === 'DAOOP SOFT-LANDING'
+).length;
 const rfiCount = members.filter(m => m.status === 'RFI').length;
 const pendingCount = members.filter(m => m.status === 'UNDER REVIEW' || m.status === 'BIOMETRICS PENDING').length;
 const declinedCount = members.filter(m => m.status === 'DECLINED').length;
@@ -1022,7 +1373,7 @@ const grid = document.getElementById('manifestSummaryGrid');
 grid.innerHTML = '';
 const stats = [
 { val: members.length, lbl: 'Total Personnel', color: '#0B2545' },
-{ val: approvedCount, lbl: 'Approved / Issued', color: '#006B3F' },
+{ val: approvedCount, lbl: 'Approved / Landed', color: '#006B3F' },
 { val: rfiCount, lbl: 'RFI Action', color: '#B45309' },
 { val: pendingCount, lbl: 'Review / Biometrics', color: '#1D4ED8' },
 { val: declinedCount, lbl: 'Declined', color: '#B91C1C' }
@@ -1090,6 +1441,245 @@ badge.className = 'visa-badge ' + getStatusBadgeClass(person.status);
 badge.textContent = person.status;
 statusCell.appendChild(badge);
 row.insertCell().textContent = person.note;
+});
+}
+/* =====================================================================
+THREE-AGENCY INSTITUTIONAL ORCHESTRATOR (MFA • GTA • DAOOP)
+===================================================================== */
+function openAgencyOrchestratorPage() {
+hideAllViews();
+document.getElementById('agencyOrchestratorPage').style.display = 'block';
+window.location.hash = 'three-agency-orchestrator';
+if (document.getElementById('webhookStream').children.length === 0) {
+appendWebhookLog('SYSTEM ONLINE', 'mfa', 'Connected to B2B2C Cohort Manifest. Click "Simulate ACC QR Scan" to trigger Accra International Airport arrival workflows.');
+}
+updateAgencyMetrics();
+renderAgencyTable();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function setAgencyLens(lens, btnEl) {
+activeAgencyLens = lens;
+document.querySelectorAll('.lens-tab-btn').forEach(b => b.classList.remove('active'));
+if (btnEl) btnEl.classList.add('active');
+document.getElementById('lensScopeNotice').textContent = LENS_SCOPES[lens];
+renderAgencyTable();
+}
+function pulseAgencyCard(cardId) {
+const card = document.getElementById(cardId);
+if (!card) return;
+card.classList.add('pulse-highlight');
+setTimeout(() => card.classList.remove('pulse-highlight'), 1400);
+}
+function appendWebhookLog(source, styleType, messageText) {
+const stream = document.getElementById('webhookStream');
+const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const entry = document.createElement('div');
+entry.className = 'webhook-entry ' + styleType;
+const topBar = document.createElement('div');
+topBar.className = 'webhook-entry-top';
+const srcSpan = document.createElement('span');
+srcSpan.textContent = source;
+const timeSpan = document.createElement('span');
+timeSpan.textContent = timeStr;
+topBar.appendChild(srcSpan);
+topBar.appendChild(timeSpan);
+const bodyDiv = document.createElement('div');
+bodyDiv.textContent = messageText;
+entry.appendChild(topBar);
+entry.appendChild(bodyDiv);
+stream.prepend(entry);
+}
+function updateAgencyMetrics() {
+const pre = agencyPipeline.filter(p => p.lifecycle === 'PRE_DEPARTURE').length;
+const landed = agencyPipeline.filter(p => p.lifecycle === 'ACC_LANDED').length;
+const settled = agencyPipeline.filter(p => p.lifecycle === 'DAOOP_SETTLEMENT').length;
+document.getElementById('count-mfa').textContent = pre + ' Queued';
+document.getElementById('count-acc').textContent = landed + ' At ACC / GTA';
+document.getElementById('count-gta').textContent = (landed + settled) + ' Active';
+document.getElementById('count-daoop').textContent = settled + ' Settling';
+}
+function syncRosterStatus(cohortKey, token, newStatus, newNote) {
+if (!cohortKey || !COHORT_ROSTERS[cohortKey]) return;
+const member = COHORT_ROSTERS[cohortKey].members.find(m => m.token === token);
+if (member) {
+member.status = newStatus;
+member.note = newNote;
+}
+}
+function advanceAgencyLifecycle(token) {
+const record = agencyPipeline.find(p => p.token === token);
+if (!record) return;
+if (record.lifecycle === 'PRE_DEPARTURE') {
+record.lifecycle = 'ACC_LANDED';
+pulseAgencyCard('stage-acc');
+pulseAgencyCard('stage-gta');
+appendWebhookLog(
+'ACC BORDER WEBHOOK',
+'acc',
+'QR Code scanned at Accra International Airport (ACC) for ' + record.name + ' (' + record.token + ').'
+);
+appendWebhookLog(
+'GTA BEYOND THE RETURN API',
+'gta',
+'Activated "' + record.gtaTrigger + '" & dispatched licensed ACC airport meet-and-greet.'
+);
+syncRosterStatus(
+record.cohortKey,
+record.token,
+'LANDED AT ACC (GTA ACTIVE)',
+'QR scanned at Accra International Airport (ACC); GTA concierge active.'
+);
+} else if (record.lifecycle === 'ACC_LANDED') {
+record.lifecycle = 'DAOOP_SETTLEMENT';
+pulseAgencyCard('stage-daoop');
+appendWebhookLog(
+'DAOOP (PRESIDENCY) HANDOFF',
+'',
+record.name + ' transitioned to 90-Day Soft Landing: ' + record.daoopTrack + '.'
+);
+syncRosterStatus(
+record.cohortKey,
+record.token,
+'DAOOP SOFT-LANDING',
+'Onboarded into DAOOP 90-day settlement, GIPC/GRA & residency pipeline.'
+);
+}
+updateAgencyMetrics();
+renderAgencyTable();
+}
+function resetAgencySimulation() {
+agencyPipeline = JSON.parse(JSON.stringify(INITIAL_AGENCY_PIPELINE));
+syncRosterStatus('newmont', 'NMT-001', 'VISA APPROVED', 'Cleared for ACC boarding; GIPC quota linked.');
+syncRosterStatus('newmont', 'NMT-003', 'VISA APPROVED', 'Entry clearance active; Yellow Fever verified.');
+document.getElementById('webhookStream').innerHTML = '';
+appendWebhookLog('SIMULATION RESET', 'mfa', 'Pipeline reset. Ready to test Accra International Airport (ACC) QR scan triggers.');
+updateAgencyMetrics();
+renderAgencyTable();
+}
+function setTableHeaders(headers) {
+const thead = document.getElementById('agencyTableHead');
+thead.innerHTML = '';
+headers.forEach(text => {
+const th = document.createElement('th');
+th.textContent = text;
+thead.appendChild(th);
+});
+}
+function renderAgencyTable() {
+if (activeAgencyLens === 'MFA') {
+setTableHeaders(['Token', 'Personnel / Cohort', 'Origin Mission', 'Consular Status', 'ACC Trigger']);
+} else if (activeAgencyLens === 'GTA') {
+setTableHeaders(['Token', 'Visitor / Delegation', 'GTA Beyond the Return Trigger', 'ACC State', 'ACC Trigger']);
+} else if (activeAgencyLens === 'DAOOP') {
+setTableHeaders(['Token', 'Returnee / Executive', 'DAOOP Settlement & Abode Track', 'Integration State', 'ACC Trigger']);
+} else {
+setTableHeaders(['Personnel / Cohort', 'Institutional Routing', 'Current Stage', 'Action']);
+}
+const tbody = document.getElementById('agencyTableBody');
+tbody.innerHTML = '';
+agencyPipeline.forEach(item => {
+const row = tbody.insertRow();
+let badgeClass = 'review';
+let badgeText = '';
+let btnLabel = '';
+let isDone = false;
+if (item.lifecycle === 'PRE_DEPARTURE') {
+badgeClass = 'review';
+badgeText = 'Pre-Departure (MFA Verified)';
+btnLabel = 'Simulate ACC QR Scan';
+} else if (item.lifecycle === 'ACC_LANDED') {
+badgeClass = 'acc-landed';
+badgeText = 'Landed at ACC (GTA Active)';
+btnLabel = 'Handoff to DAOOP';
+} else {
+badgeClass = 'daoop-active';
+badgeText = 'DAOOP Settlement Active';
+btnLabel = 'Settled';
+isDone = true;
+}
+const badgeSpan = document.createElement('span');
+badgeSpan.className = 'visa-badge ' + badgeClass;
+badgeSpan.textContent = badgeText;
+const actionBtn = document.createElement('button');
+actionBtn.type = 'button';
+actionBtn.className = 'btn-sim-step';
+actionBtn.textContent = btnLabel;
+actionBtn.disabled = isDone;
+actionBtn.addEventListener('click', function () {
+advanceAgencyLifecycle(item.token);
+});
+if (activeAgencyLens === 'MFA') {
+const tdToken = row.insertCell();
+const strongTok = document.createElement('strong');
+strongTok.textContent = item.token;
+tdToken.appendChild(strongTok);
+const tdPerson = row.insertCell();
+const nameDiv = document.createElement('div');
+nameDiv.className = 'exec-name';
+nameDiv.textContent = item.name;
+const orgDiv = document.createElement('div');
+orgDiv.className = 'exec-role';
+orgDiv.textContent = item.organization;
+tdPerson.appendChild(nameDiv);
+tdPerson.appendChild(orgDiv);
+row.insertCell().textContent = item.mfaMission;
+row.insertCell().appendChild(badgeSpan);
+row.insertCell().appendChild(actionBtn);
+} else if (activeAgencyLens === 'GTA') {
+const tdToken = row.insertCell();
+const strongTok = document.createElement('strong');
+strongTok.textContent = item.token;
+tdToken.appendChild(strongTok);
+const tdPerson = row.insertCell();
+const nameDiv = document.createElement('div');
+nameDiv.className = 'exec-name';
+nameDiv.textContent = item.name;
+tdPerson.appendChild(nameDiv);
+row.insertCell().textContent = item.gtaTrigger;
+row.insertCell().appendChild(badgeSpan);
+row.insertCell().appendChild(actionBtn);
+} else if (activeAgencyLens === 'DAOOP') {
+const tdToken = row.insertCell();
+const strongTok = document.createElement('strong');
+strongTok.textContent = item.token;
+tdToken.appendChild(strongTok);
+const tdPerson = row.insertCell();
+const nameDiv = document.createElement('div');
+nameDiv.className = 'exec-name';
+nameDiv.textContent = item.name;
+const orgDiv = document.createElement('div');
+orgDiv.className = 'exec-role';
+orgDiv.textContent = item.organization;
+tdPerson.appendChild(nameDiv);
+tdPerson.appendChild(orgDiv);
+row.insertCell().textContent = item.daoopTrack;
+row.insertCell().appendChild(badgeSpan);
+row.insertCell().appendChild(actionBtn);
+} else {
+const tdPerson = row.insertCell();
+const nameDiv = document.createElement('div');
+nameDiv.className = 'exec-name';
+nameDiv.textContent = item.name;
+const orgDiv = document.createElement('div');
+orgDiv.className = 'exec-role';
+orgDiv.textContent = item.organization + ' • ' + item.token;
+tdPerson.appendChild(nameDiv);
+tdPerson.appendChild(orgDiv);
+const tdRoute = row.insertCell();
+const mfaLine = document.createElement('div');
+mfaLine.style.fontSize = '0.76rem';
+mfaLine.style.color = '#1D4ED8';
+mfaLine.style.fontWeight = '600';
+mfaLine.textContent = 'MFA: ' + item.mfaMission;
+const daoopLine = document.createElement('div');
+daoopLine.style.fontSize = '0.78rem';
+daoopLine.style.color = '#0F172A';
+daoopLine.textContent = 'DAOOP: ' + item.daoopTrack;
+tdRoute.appendChild(mfaLine);
+tdRoute.appendChild(daoopLine);
+row.insertCell().appendChild(badgeSpan);
+row.insertCell().appendChild(actionBtn);
+}
 });
 }
   </script>
